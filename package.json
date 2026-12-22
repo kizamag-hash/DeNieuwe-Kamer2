@@ -1,0 +1,149 @@
+{
+  "name": "de-nieuwe-kamer",
+  "description": "Redactioneel Ghost-thema voor De Nieuwe Kamer — Ruimte voor een gedeelde toekomst.",
+  "version": "1.2.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "De Nieuwe Kamer",
+    "email": "redactie@denieuwekamer.nl",
+    "url": "https://denieuwekamer.nl"
+  },
+  "keywords": [
+    "ghost-theme",
+    "editorial",
+    "newsletter",
+    "de-nieuwe-kamer"
+  ],
+  "config": {
+    "posts_per_page": 12,
+    "card_assets": {
+      "exclude": []
+    },
+    "image_sizes": {
+      "xxs": {
+        "width": 80
+      },
+      "xs": {
+        "width": 240
+      },
+      "s": {
+        "width": 480
+      },
+      "m": {
+        "width": 780
+      },
+      "l": {
+        "width": 1200
+      },
+      "xl": {
+        "width": 1800
+      }
+    },
+    "custom": {
+      "kop_lettertype": {
+        "type": "select",
+        "options": [
+          "DM Sans",
+          "Comfortaa"
+        ],
+        "default": "Comfortaa",
+        "description": "Kop-lettertype: DM Sans (Ontwerpkaart) of Comfortaa (Brand Guide v1.2)."
+      },
+      "hero_tagline": {
+        "type": "text",
+        "default": "Het gesprek dat niet langer kan wachten.",
+        "group": "homepage",
+        "description": "Hoofdstelling in de masthead van de voorpagina."
+      },
+      "kamer_cta_tekst": {
+        "type": "text",
+        "default": "Richt een Kamer in",
+        "description": "Tekst van de primaire Coral-knop (masthead en navigatie)."
+      },
+      "kamer_cta_url": {
+        "type": "text",
+        "default": "https://www.denieuwekamer.nl/contact/",
+        "description": "Link achter de primaire knop."
+      },
+      "editie_label": {
+        "type": "text",
+        "default": "EDITIE 01 // DE NIEUWE KAMER",
+        "description": "Uitgave-aanduiding linksboven in de bovenste redactionele strook."
+      },
+      "drempel_tekst": {
+        "type": "text",
+        "default": "Een kamer om te oefenen met verschillen, betekenisvolle frictie, vertragen en het onbekende — in essays, field notes, gesprekken en beeld.",
+        "group": "homepage",
+        "description": "Cursieve redactionele openingszin naast het logo op de voorpagina."
+      },
+      "kamervraag_kicker": {
+        "type": "text",
+        "default": "ÉÉN VRAAG PER KEER",
+        "group": "homepage",
+        "description": "Korte monospace-kop boven de Kamervraag op de voorpagina."
+      },
+      "kamervraag_tekst": {
+        "type": "text",
+        "default": "Wanneer voelde jij voor het laatst de neiging om een schurend gesprek snel dicht te vouwen — en wat hield je toch aan tafel?",
+        "group": "homepage",
+        "description": "Herkenbare openingsvraag in het Sky Blue-kader op de voorpagina."
+      },
+      "kamervraag_url": {
+        "type": "text",
+        "default": "/frictielab/",
+        "group": "homepage",
+        "description": "Link achter de knop in de Kamervraag (bijv. /frictielab/ of een artikel-URL)."
+      },
+      "gastheer_naam": {
+        "type": "text",
+        "default": "Kiza Magendane",
+        "group": "homepage",
+        "description": "Naam van de gastheer op de voorpagina en in de colofon."
+      },
+      "gastheer_bio": {
+        "type": "text",
+        "default": "Schrijver van Met Nederland in therapie, publicist en initiatiefnemer van De Nieuwe Kamer. Op deze pagina deelt hij ideeën, essays, gesprekken en open vragen — en nodigt hij andere stemmen uit aan tafel.",
+        "group": "homepage",
+        "description": "Korte redactionele bio naast het gastheerportret op de voorpagina."
+      },
+      "gastheer_foto": {
+        "type": "image",
+        "group": "homepage",
+        "description": "Portretfoto van de gastheer (leeg = meegeleverd portret van Kiza Magendane)."
+      },
+      "gastheer_foto_credit": {
+        "type": "text",
+        "default": "FOTO: SVEN SCHOLTEN",
+        "group": "homepage",
+        "description": "Fotocredit onder het gastheerportret."
+      },
+      "standaard_reflectievraag": {
+        "type": "text",
+        "default": "Waar schuurt dit stuk voor jou, of welk perspectief ontbreekt er nog in deze kamer?",
+        "group": "post",
+        "description": "Standaard open vraag onder stukken (overschrijfbaar via Open Vraag-snippet)."
+      },
+      "stemmen_formulier_url": {
+        "type": "text",
+        "default": "",
+        "group": "post",
+        "description": "Optioneel Formspree- of Tally-endpoint (leeg = automatische e-mail-fallback)."
+      },
+      "stemmen_email": {
+        "type": "text",
+        "default": "redactie@denieuwekamer.nl",
+        "group": "post",
+        "description": "E-mailadres voor Andere stemmen als er geen formulier-URL is ingevuld."
+      },
+      "toon_congo_dossier": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage",
+        "description": "Toon dossier Congo als Spiegel op de voorpagina (pas na publicatie)."
+      }
+    }
+  }
+}

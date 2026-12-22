@@ -1,0 +1,110 @@
+{{!< default}}
+{{!-- Template: Dossier — feature-pagina (bijv. /congo-als-spiegel/) --}}
+{{#page}}
+<article class="dnk-dossier {{post_class}}">
+  <header class="dnk-dossier-hero">
+    <div class="dnk-container">
+      <div class="dnk-dossier-hero-inner">
+        <div class="dnk-kicker dnk-kicker-coral">Dossier · Persoonlijk manifest</div>
+        <h1 class="dnk-dossier-title">{{title}}</h1>
+        {{#if custom_excerpt}}<p class="dnk-dossier-deck">{{custom_excerpt}}</p>{{/if}}
+        <div class="dnk-dossier-meta">Samengesteld door Kiza Magendane · Doorlopend dossier</div>
+      </div>
+      {{#if feature_image}}
+        <figure class="dnk-threshold-photo dnk-dossier-figure">
+          <img src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+          {{#if feature_image_caption}}<figcaption class="dnk-figcaption">{{feature_image_caption}}</figcaption>{{/if}}
+        </figure>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if html}}
+  <section class="dnk-dossier-manifest" aria-label="Manifest">
+    <div class="dnk-container">
+      <div class="dnk-read-container dnk-prose has-dropcap">
+        {{content}}
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  <section class="dnk-dossier-archive" aria-label="Stukken in dit dossier">
+    <div class="dnk-container">
+      <div class="dnk-sec-head">
+        <div>
+          <div class="dnk-kicker dnk-kicker-coral">Archief // Stukken &amp; publicaties</div>
+          <h2 class="dnk-sec-h">In dit dossier</h2>
+        </div>
+      </div>
+
+      <div class="dnk-filter-bar" id="dnkDossierFilter">
+        <div class="dnk-filter-group" role="group" aria-label="Filter op bron">
+          <span class="dnk-filter-lbl">Bron //</span>
+          <button type="button" class="dnk-filter-btn is-active" data-filter-source="alle">Alles</button>
+          <button type="button" class="dnk-filter-btn" data-filter-source="dnk">In De Nieuwe Kamer</button>
+          <button type="button" class="dnk-filter-btn" data-filter-source="elders">Elders gepubliceerd</button>
+        </div>
+      </div>
+
+      <div class="dnk-archive">
+        {{#get "posts" filter="tag:{{slug}}" include="tags,authors" limit="50" as |dossier_posts|}}
+          {{#foreach dossier_posts}}
+            {{#has tag="#elders"}}
+              <div class="dnk-archive-row dnk-dossier-row is-elders" data-dossier-item data-source="elders">
+                <div class="dnk-dossier-side">
+                  <span class="dnk-outlet-badge">{{> "outlet-label"}} · {{date published_at format="YYYY"}}</span>
+                  <span class="dnk-elders-tag">Elders</span>
+                </div>
+                <div>
+                  <h3><a href="{{url}}">{{title}}</a></h3>
+                  {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+                </div>
+                <div class="dnk-dossier-links">
+                  <a class="dnk-inline-link" href="{{url}}">Lees inleiding →</a>
+                  {{#if canonical_url}}<a class="dnk-inline-link dnk-external-link" href="{{canonical_url}}" target="_blank" rel="noopener noreferrer">Lees origineel ↗</a>{{/if}}
+                </div>
+              </div>
+            {{else}}
+              <div class="dnk-archive-row dnk-dossier-row" data-dossier-item data-source="dnk">
+                <div class="dnk-dossier-side">
+                  <span class="dnk-dossier-date">{{date published_at format="DD MMM YYYY"}}</span>
+                  {{#primary_tag}}<span class="dnk-kicker">{{name}}</span>{{/primary_tag}}
+                  {{> "stage-badge"}}
+                </div>
+                <div>
+                  <h3><a href="{{url}}">{{title}}</a></h3>
+                  <p>{{excerpt words="38"}}</p>
+                  <div class="dnk-dossier-byline">{{authors separator=", "}} · {{reading_time minute="1 min" minutes="% min"}}</div>
+                </div>
+                <div class="dnk-dossier-links">
+                  <a class="dnk-inline-link" href="{{url}}">Lees stuk →</a>
+                </div>
+              </div>
+            {{/has}}
+          {{/foreach}}
+          <div class="dnk-threshold-frame dnk-dossier-empty" id="dnkDossierEmpty" hidden>
+            <p>Geen stukken in deze selectie.</p>
+          </div>
+        {{else}}
+          <div class="dnk-threshold-frame dnk-dossier-empty">
+            <div class="dnk-kicker">In voorbereiding</div>
+            <p>De eerste stukken in dit dossier worden redactioneel klaargezet.</p>
+          </div>
+        {{/get}}
+      </div>
+    </div>
+  </section>
+
+  <section class="dnk-dossier-close" aria-label="Uitnodiging">
+    <div class="dnk-container">
+      <div class="dnk-dossier-close-inner">
+        <div class="dnk-kicker dnk-kicker-coral">Uitnodiging // Denk mee</div>
+        <h2>Wat laat deze spiegel jou zien?</h2>
+        <p>Ontvang De Brief: nieuwe stukken uit dit dossier en één open vraag, eens per twee weken in je inbox.</p>
+        <a class="dnk-btn-coral" href="{{@site.url}}/brief/">Ontvang De Brief →</a>
+      </div>
+    </div>
+  </section>
+</article>
+{{/page}}

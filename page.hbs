@@ -1,0 +1,39 @@
+{{!< default}}
+
+{{#page}}
+<article class="dnk-article {{post_class}}">
+  <div class="dnk-container">
+    <div class="dnk-read-container">
+      {{#match @page.show_title_and_feature_image}}
+        <header class="dnk-article-head">
+          <div class="dnk-kicker dnk-kicker-coral">{{@site.title}} // Pagina</div>
+          <h1>{{title}}</h1>
+          {{#if custom_excerpt}}
+            <p class="dnk-article-deck">{{custom_excerpt}}</p>
+          {{/if}}
+        </header>
+
+        {{#if feature_image}}
+          <figure class="dnk-feature-figure">
+            <div class="dnk-threshold-photo">
+              <img
+                srcset="{{img_url feature_image size="s"}} 480w, {{img_url feature_image size="m"}} 780w, {{img_url feature_image size="l"}} 1200w"
+                sizes="(max-width: 780px) 100vw, 700px"
+                src="{{img_url feature_image size="l"}}"
+                alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+              />
+            </div>
+            {{#if feature_image_caption}}
+              <figcaption class="dnk-figcaption"><span>{{{feature_image_caption}}}</span></figcaption>
+            {{/if}}
+          </figure>
+        {{/if}}
+      {{/match}}
+
+      <div class="dnk-prose">
+        {{content}}
+      </div>
+    </div>
+  </div>
+</article>
+{{/page}}

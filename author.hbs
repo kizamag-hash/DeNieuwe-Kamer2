@@ -1,0 +1,46 @@
+{{!< default}}
+
+{{#author}}
+<section class="dnk-cat-hero">
+  <div class="dnk-container">
+    <div style="display:grid; grid-template-columns: {{#if profile_image}}160px {{/if}}minmax(0, 1fr); gap: 32px; align-items: center;">
+      {{#if profile_image}}
+        <div class="dnk-threshold-photo" style="padding:8px 0 8px 8px;">
+          <img src="{{img_url profile_image size="xs"}}" alt="{{name}}" style="width:100%; aspect-ratio:4/5; object-fit:cover; display:block;" />
+        </div>
+      {{/if}}
+      <div>
+        <div class="dnk-kicker dnk-kicker-coral">Stem in de kamer // Auteur</div>
+        <h1>{{name}}</h1>
+        {{#if bio}}
+          <p>{{bio}}</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+{{/author}}
+
+<div class="dnk-container dnk-archive">
+  {{#foreach posts}}
+    <article class="dnk-archive-row {{post_class}}">
+      <div>
+        <div class="dnk-kicker dnk-kicker-muted" style="margin-bottom:8px;">{{date published_at format="DD MMM YYYY"}}</div>
+        {{> "stage-badge"}}
+      </div>
+      <div>
+        <h2><a href="{{url}}">{{title}}</a></h2>
+        <p>{{excerpt words="32"}}</p>
+        <div class="dnk-meta">
+          {{#primary_tag}}<span class="dnk-kicker dnk-kicker-coral">{{name}}</span>{{/primary_tag}}
+          <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+        </div>
+      </div>
+      <div>
+        <a class="dnk-inline-link" href="{{url}}">Openen →</a>
+      </div>
+    </article>
+  {{/foreach}}
+
+  {{> "pagination"}}
+</div>

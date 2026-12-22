@@ -1,0 +1,25 @@
+<article
+  class="dnk-lab-card {{post_class}}"
+  data-filter-item
+  data-media="{{> "media-label"}}"
+  data-stage="{{#has tag="#schets"}}schets{{else}}{{#has tag="#onderzoek"}}onderzoek{{else}}{{#has tag="#herzien"}}herzien{{else}}{{#has tag="#uitgewerkt"}}uitgewerkt{{/has}}{{/has}}{{/has}}{{/has}}"
+  {{#if custom_excerpt}}data-tension-source="{{custom_excerpt}}"{{/if}}
+>
+  <div>
+    <div class="dnk-meta">
+      <span class="dnk-kicker dnk-kicker-coral">Spanningsveld</span>
+      <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+      {{> "stage-badge"}}
+    </div>
+
+    <div data-tension-slot></div>
+
+    <h3 class="dnk-lab-title"><a href="{{url}}">{{title}}</a></h3>
+    <p class="dnk-lab-deck" data-tension-deck>{{excerpt words="28"}}</p>
+  </div>
+
+  <div class="dnk-lab-foot">
+    <span>{{date published_at format="DD MMM YYYY"}}</span>
+    <a href="{{url}}" style="color: var(--dnk-coral); font-weight: 600;">Verken →</a>
+  </div>
+</article>

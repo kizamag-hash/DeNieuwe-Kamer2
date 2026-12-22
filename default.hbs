@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{meta_title}}</title>
+
+  <link rel="stylesheet" href="{{asset "css/fonts.css"}}" />
+  <link rel="stylesheet" href="{{asset "css/screen.css"}}" />
+
+  {{ghost_head}}
+</head>
+<body class="{{body_class}}{{#match @custom.kop_lettertype "Comfortaa"}} dnk-head-comfortaa{{/match}}">
+  {{> "logo-symbol"}}
+
+  <div id="dnkReadProgress" class="dnk-read-progress" aria-hidden="true"></div>
+
+  <!-- Bovenste redactionele uitgavestrook -->
+  <div class="dnk-edition-strip">
+    <div class="dnk-container dnk-edition-inner">
+      <div>
+        {{#if @custom.editie_label}}{{@custom.editie_label}}{{else}}{{@site.title}}{{/if}}
+        &nbsp;·&nbsp; RUIMTE VOOR EEN GEDEELDE TOEKOMST
+      </div>
+      <div class="dnk-edition-right">
+        {{#if @custom.gastheer_naam}}<span>GASTHEER: {{@custom.gastheer_naam}}</span><span>/</span>{{/if}}
+        <a class="dnk-edition-link" href="{{@site.url}}/over/">OVER</a>
+        <a class="dnk-edition-link" href="{{@site.url}}/brief/">DE BRIEF</a>
+      </div>
+    </div>
+  </div>
+
+  {{{block "masthead"}}}
+
+  <!-- Sticky Navigatiebalk met compact officieel vectorlogo -->
+  <header class="dnk-nav-bar">
+    <div class="dnk-container dnk-nav-inner">
+      <a class="dnk-nav-brand" href="{{@site.url}}" aria-label="{{@site.title}} — naar voorpagina">
+        <svg class="dnk-logo-svg" width="54" height="41" viewBox="0 0 1288.63 981.24" aria-hidden="true">
+          <use href="#dnk-logo"></use>
+        </svg>
+      </a>
+
+      <nav class="dnk-nav-links" aria-label="Hoofdnavigatie">
+        <a class="dnk-nav-item{{#is "tag"}}{{#tag}}{{#match slug "essays"}} is-active{{/match}}{{/tag}}{{/is}}" href="{{@site.url}}/essays/"><span class="dnk-nav-num">01</span>Essays</a>
+        <a class="dnk-nav-item{{#is "tag"}}{{#tag}}{{#match slug "field-notes"}} is-active{{/match}}{{/tag}}{{/is}}" href="{{@site.url}}/field-notes/"><span class="dnk-nav-num">02</span>Field notes</a>
+        <a class="dnk-nav-item is-frictielab{{#is "tag"}}{{#tag}}{{#match slug "frictielab"}} is-active{{/match}}{{/tag}}{{/is}}" href="{{@site.url}}/frictielab/"><span class="dnk-nav-num">03</span>Frictielab</a>
+        <a class="dnk-nav-item{{#is "tag"}}{{#tag}}{{#match slug "podcast-beeld"}} is-active{{/match}}{{/tag}}{{/is}}" href="{{@site.url}}/podcast-beeld/"><span class="dnk-nav-num">04</span>Podcast &amp; Beeld</a>
+      </nav>
+
+      <div class="dnk-nav-actions">
+        <a class="dnk-btn-ghost" href="{{@site.url}}/brief/">De Brief</a>
+        <a class="dnk-btn-coral" href="{{#if @custom.kamer_cta_url}}{{@custom.kamer_cta_url}}{{else}}{{@site.url}}/over/{{/if}}">{{#if @custom.kamer_cta_tekst}}{{@custom.kamer_cta_tekst}}{{else}}Richt een Kamer in{{/if}}</a>
+        <button class="dnk-mobile-btn" id="dnkMobileMenuBtn" type="button" aria-expanded="false" aria-controls="dnkMobileDrawer">
+          <span>Menu</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="dnkMobileDrawer" class="dnk-mobile-drawer" aria-label="Mobiele navigatie">
+      <div class="dnk-mobile-list">
+        <a class="dnk-nav-item" href="{{@site.url}}"><span class="dnk-nav-num">00</span>Voorpagina</a>
+        <a class="dnk-nav-item" href="{{@site.url}}/essays/"><span class="dnk-nav-num">01</span>Essays</a>
+        <a class="dnk-nav-item" href="{{@site.url}}/field-notes/"><span class="dnk-nav-num">02</span>Field notes</a>
+        <a class="dnk-nav-item is-frictielab" href="{{@site.url}}/frictielab/"><span class="dnk-nav-num">03</span>Frictielab</a>
+        <a class="dnk-nav-item" href="{{@site.url}}/podcast-beeld/"><span class="dnk-nav-num">04</span>Podcast &amp; Beeld</a>
+        <a class="dnk-nav-item" href="{{@site.url}}/over/"><span class="dnk-nav-num">05</span>Over De Nieuwe Kamer</a>
+        <a class="dnk-nav-item" href="{{@site.url}}/brief/"><span class="dnk-nav-num">06</span>Frictienotities / De Brief</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="dnkMain" tabindex="-1">
+    {{{body}}}
+  </main>
+
+  <!-- Footer op Grafit Black (#111111) met officieel wit gestapeld logo en 2X ruimte -->
+  <footer class="dnk-footer">
+    <div class="dnk-container dnk-footer-inner">
+      <div style="padding: 8px 0;">
+        <a href="{{@site.url}}" aria-label="{{@site.title}} — naar voorpagina">
+          <span class="dnk-logo-lockup" style="color: #FFFFFF;">
+            <svg class="dnk-logo-svg is-white" width="112" height="85" viewBox="0 0 1288.63 981.24" aria-hidden="true">
+              <use href="#dnk-logo"></use>
+            </svg>
+            <span class="dnk-logo-payoff">Ruimte voor een<br/>gedeelde toekomst</span>
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <nav class="dnk-footer-nav" aria-label="Voettekst navigatie">
+          <a href="{{@site.url}}/essays/">Essays</a>
+          <a href="{{@site.url}}/field-notes/">Field notes</a>
+          <a href="{{@site.url}}/frictielab/">Frictielab</a>
+          <a href="{{@site.url}}/podcast-beeld/">Podcast &amp; Beeld</a>
+          <a href="{{@site.url}}/over/">Over</a>
+          <a href="{{@site.url}}/brief/">De Brief</a>
+          {{#if @site.members_enabled}}
+            <a href="#/portal/account" data-portal="account">Lidmaatschap</a>
+          {{/if}}
+        </nav>
+        <div class="dnk-colophon">
+          {{@site.title}} // PUBLICATIEPAGINA &amp; NIEUWSBRIEF<br/>
+          {{#if @custom.gastheer_naam}}INITIATIEF VAN {{@custom.gastheer_naam}} · {{/if}}&copy; {{date format="YYYY"}}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{asset "js/main.js"}}" defer></script>
+  {{ghost_foot}}
+</body>
+</html>

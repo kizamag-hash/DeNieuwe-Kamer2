@@ -1,0 +1,72 @@
+{{!< default}}
+
+{{#post}}
+<section class="dnk-cat-hero is-sky">
+  <div class="dnk-container">
+    <div class="dnk-read-container">
+      <a class="dnk-back-link" href="{{@site.url}}/frictielab/" style="margin-bottom:20px;">← Terug naar 03 // Frictielab</a>
+      <div class="dnk-meta" style="margin-bottom:12px;">
+        <span class="dnk-kicker">03 // Frictielab</span>
+        <span class="dnk-sep" style="color:var(--dnk-black);">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+        {{#has tag="#schets,#onderzoek,#uitgewerkt,#herzien"}}
+          <button type="button" id="dnkStageToggle" aria-expanded="{{#has tag="#schets"}}true{{else}}false{{/has}}">
+            {{> "stage-badge"}}
+          </button>
+        {{/has}}
+      </div>
+      <h1 style="margin-top:8px;">{{title}}</h1>
+      {{#if custom_excerpt}}
+        <p class="dnk-article-deck" id="dnkPostDeck" style="margin-bottom:18px;">{{custom_excerpt}}</p>
+      {{/if}}
+      <div class="dnk-byline" style="color:var(--dnk-black);">
+        <div>Door {{#foreach authors}}<a href="{{url}}" style="font-weight:600;">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}} &nbsp;/&nbsp; {{date published_at format="DD MMM YYYY"}}</div>
+        <a href="#andere-stemmen">Deel jouw tegenstem ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<article class="dnk-article {{post_class}}" style="padding-top:36px;">
+  <div class="dnk-container">
+    <div class="dnk-read-container">
+      {{#has tag="#schets,#onderzoek,#uitgewerkt,#herzien"}}
+        <div class="dnk-stage-banner" id="dnkStageBanner" style="margin-top:0; margin-bottom:28px;"{{#has tag="#schets"}}{{else}} hidden{{/has}}>
+          {{#has tag="#schets"}}
+            <strong>Eerste schets:</strong> Een eerste gedachte in wording — bewust vroeg gedeeld, open voor tegenspraak en bijstelling.
+          {{else}}
+            {{#has tag="#onderzoek"}}
+              <strong>In onderzoek:</strong> Een werkende verkenning die al door enkele gesprekken is gegaan, maar nog volop beweegt.
+            {{else}}
+              {{#has tag="#herzien"}}
+                <strong>Herzien:</strong> Eerder gepubliceerd en nadien bijgesteld dankzij een gesprek of tegenstem uit de kamer.
+              {{else}}
+                <strong>Uitgewerkt:</strong> Zorgvuldig geredigeerd en doorleefd — al blijft ook dit stuk open voor voortschrijdend inzicht.
+              {{/has}}
+            {{/has}}
+          {{/has}}
+        </div>
+      {{/has}}
+
+      {{#if custom_excerpt}}
+        <div id="dnkAutoLabStage" data-tension-source="{{custom_excerpt}}"></div>
+      {{/if}}
+
+      {{#if access}}
+        <div class="dnk-prose">
+          {{content}}
+        </div>
+      {{else}}
+        <div class="dnk-prose">{{{html}}}</div>
+        <div class="dnk-members-gate">
+          <div class="dnk-kicker">Voor leden van {{@site.title}}</div>
+          <h2>Lees het volledige Frictielab-stuk</h2>
+          <p style="margin:0 0 20px;">Meld je kosteloos aan om dit stuk te lezen en mee te denken.</p>
+          <a class="dnk-btn-coral" href="#/portal/signup" data-portal="signup">Meld je aan →</a>
+        </div>
+      {{/if}}
+
+      {{> "voices-form"}}
+    </div>
+  </div>
+</article>
+{{/post}}
