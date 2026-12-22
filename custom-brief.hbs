@@ -1,0 +1,76 @@
+{{!< default}}
+
+{{#page}}
+<section class="{{post_class}}" style="background: var(--dnk-white);">
+  <div class="dnk-container">
+    <div class="dnk-brief-top">
+      <div>
+        <div class="dnk-kicker dnk-kicker-coral">05 // Periodieke nieuwsbrief</div>
+        <h1>{{title}}</h1>
+        <div class="dnk-kicker" style="margin-bottom:14px;">Frictienotities / De Brief</div>
+        {{#if custom_excerpt}}
+          <p style="font-size:1.16rem; line-height:1.6; margin:0 0 14px;">{{custom_excerpt}}</p>
+        {{else}}
+          <p style="font-size:1.16rem; line-height:1.6; margin:0 0 14px;">
+            De website is het doorlopende archief waar ook korte <em>Field notes</em> en ingesproken observaties landen. <strong>Frictienotities / De Brief</strong> valt eens per twee weken rustig in je inbox: met een persoonlijke openingsnoot, de nieuwste stukken uit de kamer en één open vraag.
+          </p>
+        {{/if}}
+        <p style="font-family:var(--dnk-font-mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--dnk-ink-muted); margin:0;">
+          Op elke brief kun je rechtstreeks antwoorden — je bericht komt direct bij de redactie terecht.
+        </p>
+      </div>
+
+      <div class="dnk-brief-signup">
+        <div class="dnk-kicker" style="margin-bottom:8px;">Meld je kosteloos aan</div>
+        <p style="margin:0 0 16px; font-size:1rem; line-height:1.52;">Eens per twee weken op zondagochtend. Geen tracking, geen ruis, altijd met één klik opzegbaar.</p>
+        {{> "subscribe-form"}}
+      </div>
+    </div>
+
+    {{#if html}}
+      <div class="dnk-read-container dnk-prose" style="margin-bottom: 52px;">
+        {{content}}
+      </div>
+    {{/if}}
+
+    <!-- Terugleesbaar archief van eerder verstuurde Brieven (tag: brief) -->
+    <section style="padding-bottom: 76px;" aria-label="Archief van De Brief">
+      <div class="dnk-sec-head">
+        <div>
+          <div class="dnk-kicker dnk-kicker-coral">Archief // Eerder verzonden</div>
+          <h2 class="dnk-sec-h2">Eerdere edities van Frictienotities / De Brief</h2>
+        </div>
+      </div>
+
+      {{#get "posts" filter="tag:brief" include="tags,authors" limit="24" as |brief_posts|}}
+        {{#if brief_posts}}
+          <div>
+            {{#foreach brief_posts}}
+              <article class="dnk-archive-row {{post_class}}">
+                <div>
+                  <div class="dnk-kicker dnk-kicker-muted">{{date published_at format="DD MMM YYYY"}}</div>
+                </div>
+                <div>
+                  <h2><a href="{{url}}">{{title}}</a></h2>
+                  <p>{{excerpt words="32"}}</p>
+                  <div class="dnk-meta">
+                    {{#primary_author}}<span style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+                    <span class="dnk-sep">{{reading_time minute="1 min" minutes="% min"}}</span>
+                  </div>
+                </div>
+                <div>
+                  <a class="dnk-inline-link" href="{{url}}">Lees brief →</a>
+                </div>
+              </article>
+            {{/foreach}}
+          </div>
+        {{else}}
+          <div class="dnk-threshold-frame">
+            <p style="margin:0;">Zodra je een eerste nieuwsbrief publiceert met de tag <code>brief</code> (via <em>Publish and email</em>), verschijnt hij automatisch hier als terugleesbaar archief.</p>
+          </div>
+        {{/if}}
+      {{/get}}
+    </section>
+  </div>
+</section>
+{{/page}}

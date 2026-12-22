@@ -1,0 +1,138 @@
+{{!< default}}
+
+{{#post}}
+<article class="dnk-article {{post_class}}">
+  <div class="dnk-container">
+    <div class="dnk-read-container">
+      {{#primary_tag}}
+        {{#match slug "congo-als-spiegel"}}
+          <a class="dnk-back-link" href="{{@site.url}}/congo-als-spiegel/">← Terug naar {{name}}</a>
+        {{else}}
+          <a class="dnk-back-link" href="{{url}}">← Terug naar {{name}}</a>
+        {{/match}}
+      {{else}}
+        <a class="dnk-back-link" href="{{@site.url}}">← Terug naar {{@site.title}}</a>
+      {{/primary_tag}}
+
+      <header class="dnk-article-head">
+        <div class="dnk-meta">
+          {{#primary_tag}}
+            <a class="dnk-kicker dnk-kicker-coral" href="{{url}}">{{name}}</a>
+          {{/primary_tag}}
+          <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+          {{#has tag="#schets,#onderzoek,#uitgewerkt,#herzien"}}
+            <button type="button" id="dnkStageToggle" aria-expanded="{{#has tag="#schets"}}true{{else}}false{{/has}}" title="Klik voor uitleg over deze rijpheidsfase">
+              {{> "stage-badge"}}
+            </button>
+          {{/has}}
+        </div>
+
+        <h1>{{title}}</h1>
+
+        {{#if custom_excerpt}}
+          <p class="dnk-article-deck" id="dnkPostDeck">{{custom_excerpt}}</p>
+        {{/if}}
+
+        <div class="dnk-byline">
+          <div>
+            Door {{#foreach authors}}<a href="{{url}}" style="color:var(--dnk-black); font-weight:600;">{{name}}</a>{{#unless @last}}, {{/unless}}{{/foreach}}
+            &nbsp;/&nbsp; <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="DD MMM YYYY"}}</time>
+          </div>
+          <a href="#andere-stemmen" style="color:var(--dnk-black);">Reageer op de open vraag ↓</a>
+        </div>
+
+        {{#has tag="congo-als-spiegel"}}
+          {{#match primary_tag.slug "!=" "congo-als-spiegel"}}
+            <a class="dnk-dossier-pill" href="{{@site.url}}/congo-als-spiegel/"><span>Dossier //</span> Onderdeel van Congo als Spiegel →</a>
+          {{/match}}
+        {{/has}}
+
+        {{#has tag="#schets,#onderzoek,#uitgewerkt,#herzien"}}
+          <div class="dnk-stage-banner" id="dnkStageBanner"{{#has tag="#schets"}}{{else}} hidden{{/has}}>
+            {{#has tag="#schets"}}
+              <strong>Eerste schets:</strong> Een eerste gedachte in wording — bewust vroeg gedeeld, open voor tegenspraak en bijstelling.
+            {{else}}
+              {{#has tag="#onderzoek"}}
+                <strong>In onderzoek:</strong> Een werkende verkenning die al door enkele gesprekken is gegaan, maar nog volop beweegt.
+              {{else}}
+                {{#has tag="#herzien"}}
+                  <strong>Herzien:</strong> Eerder gepubliceerd en nadien bijgesteld dankzij een gesprek of tegenstem uit de kamer.
+                {{else}}
+                  <strong>Uitgewerkt:</strong> Zorgvuldig geredigeerd en doorleefd — al blijft ook dit stuk open voor voortschrijdend inzicht.
+                {{/has}}
+              {{/has}}
+            {{/has}}
+          </div>
+        {{/has}}
+      </header>
+
+      {{#has tag="#elders"}}
+        {{#if canonical_url}}
+          <aside class="dnk-elders-box" aria-label="Elders gepubliceerd">
+            <div class="dnk-kicker">Elders gepubliceerd // {{> "outlet-label"}} · {{date published_at format="YYYY"}}</div>
+            <p>Dit stuk verscheen oorspronkelijk bij {{> "outlet-label"}}.</p>
+            <a class="dnk-btn-coral" href="{{canonical_url}}" target="_blank" rel="noopener noreferrer">Lees het originele stuk ↗</a>
+          </aside>
+        {{/if}}
+      {{/has}}
+
+      <!-- Automatisch Frictielab Spanningsveld uit Excerpt (als er geen handmatige snippet in het stuk staat) -->
+      {{#has tag="frictielab"}}
+        {{#if custom_excerpt}}
+          <div id="dnkAutoLabStage" data-tension-source="{{custom_excerpt}}"></div>
+        {{/if}}
+      {{/has}}
+
+      <!-- Feature image in architecturaal open drempelkader -->
+      {{#if feature_image}}
+        <figure class="dnk-feature-figure">
+          <div class="dnk-threshold-photo">
+            <img
+              srcset="{{img_url feature_image size="s"}} 480w, {{img_url feature_image size="m"}} 780w, {{img_url feature_image size="l"}} 1200w"
+              sizes="(max-width: 780px) 100vw, 700px"
+              src="{{img_url feature_image size="l"}}"
+              alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+            />
+          </div>
+          {{#if feature_image_caption}}
+            <figcaption class="dnk-figcaption"><span>{{{feature_image_caption}}}</span></figcaption>
+          {{/if}}
+        </figure>
+      {{/if}}
+
+      <!-- Hoofdinhoud (inclusief Ghost Audio-, Video-, Callout- en Snippet-kaarten) -->
+      {{#if access}}
+        <div class="dnk-prose{{#has tag="essays"}} has-dropcap{{/has}}">
+          {{content}}
+        </div>
+      {{else}}
+        <div class="dnk-prose">
+          {{{html}}}
+        </div>
+        <div class="dnk-members-gate">
+          <div class="dnk-kicker">Voor leden van {{@site.title}}</div>
+          <h2>Lees dit hele stuk door je kosteloos aan te melden</h2>
+          <p style="margin:0 0 20px;">Met een lidmaatschap krijg je direct toegang en ontvang je eens per twee weken De Brief in je inbox.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="dnk-btn-coral" href="#/portal/signup" data-portal="signup">Meld je aan →</a>
+            <a class="dnk-btn-outline" href="#/portal/signin" data-portal="signin">Ik ben al lid</a>
+          </div>
+        </div>
+      {{/if}}
+
+      <!-- Open vraag & Deel jouw perspectief (tenzij een Brief-editie) -->
+      {{#has tag="brief"}}
+        <div class="dnk-voices-box">
+          <div class="dnk-reflection-panel">
+            <div class="dnk-kicker">Frictienotities / De Brief // Ontvang de volgende editie in je inbox</div>
+            <p style="margin:10px 0 18px; font-size:1.08rem;">Wil je de volgende Brief uit De Nieuwe Kamer rechtstreeks op zondagochtend ontvangen?</p>
+            {{> "subscribe-form"}}
+          </div>
+        </div>
+      {{else}}
+        {{> "voices-form"}}
+      {{/has}}
+    </div>
+  </div>
+</article>
+{{/post}}

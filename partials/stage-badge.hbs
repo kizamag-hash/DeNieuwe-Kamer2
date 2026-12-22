@@ -1,0 +1,15 @@
+{{#has tag="#schets"}}
+  <span class="dnk-stage is-schets" title="Een eerste gedachte in wording — bewust vroeg gedeeld, open voor tegenspraak."><span class="dnk-stage-dot" aria-hidden="true"></span>Eerste schets</span>
+{{else}}
+  {{#has tag="#onderzoek"}}
+    <span class="dnk-stage is-onderzoek" title="Een werkende verkenning die al door enkele gesprekken is gegaan, maar nog beweegt."><span class="dnk-stage-dot" aria-hidden="true"></span>In onderzoek</span>
+  {{else}}
+    {{#has tag="#herzien"}}
+      <span class="dnk-stage is-herzien" title="Eerder gepubliceerd en nadien bijgesteld op basis van nieuwe gesprekken of tegenstemmen."><span class="dnk-stage-dot" aria-hidden="true"></span>Herzien</span>
+    {{else}}
+      {{#has tag="#uitgewerkt"}}
+        <span class="dnk-stage is-uitgewerkt" title="Zorgvuldig geredigeerd en doorleefd — al blijft ook dit stuk open voor voortschrijdend inzicht."><span class="dnk-stage-dot" aria-hidden="true"></span>Uitgewerkt</span>
+      {{/has}}
+    {{/has}}
+  {{/has}}
+{{/has}}

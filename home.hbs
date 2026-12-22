@@ -1,0 +1,352 @@
+{{!< default}}
+
+{{#contentFor "masthead"}}
+  <!-- Statige tijdschrift-masthead (alleen op de voorpagina) -->
+  <div class="dnk-masthead">
+    <div class="dnk-container dnk-masthead-inner">
+      <a class="dnk-masthead-logo" href="{{@site.url}}" aria-label="{{@site.title}} — Ruimte voor een gedeelde toekomst">
+        <span class="dnk-logo-lockup">
+          <svg class="dnk-logo-svg" width="128" height="98" viewBox="0 0 1288.63 981.24" aria-hidden="true">
+            <use href="#dnk-logo"></use>
+          </svg>
+          <span class="dnk-logo-payoff">Ruimte voor een<br/>gedeelde toekomst</span>
+        </span>
+      </a>
+      <div class="dnk-masthead-statement">
+        <div class="dnk-kicker dnk-kicker-coral" style="margin-bottom: 8px;">00 // PUBLICATIEPAGINA OM TE LEREN</div>
+        <h1 class="dnk-hero-tagline">{{#if @custom.hero_tagline}}{{@custom.hero_tagline}}{{else}}Het gesprek dat niet langer kan wachten.{{/if}}</h1>
+        <p>{{#if @custom.drempel_tekst}}{{@custom.drempel_tekst}}{{else}}{{@site.description}}{{/if}}</p>
+        <div class="dnk-hero-actions"><a class="dnk-btn-coral" href="{{#if @custom.kamer_cta_url}}{{@custom.kamer_cta_url}}{{else}}{{@site.url}}/over/{{/if}}">{{#if @custom.kamer_cta_tekst}}{{@custom.kamer_cta_tekst}}{{else}}Richt een Kamer in{{/if}}</a></div>
+      </div>
+    </div>
+  </div>
+{{/contentFor}}
+
+<!-- 01 // VOORPAGINA-SPREAD: 8 kolommen Hoofdartikel | 4 kolommen Kamervraag + Field notes -->
+<section class="dnk-front-spread">
+  <div class="dnk-container dnk-front-grid">
+    <!-- Hoofdkolom: nieuwste featured stuk (met fallback naar nieuwste essay/post) -->
+    <div class="dnk-lead-col">
+      {{#get "posts" filter="featured:true+tag:-brief" include="tags,authors" limit="1" as |featured_posts|}}
+        {{#if featured_posts}}
+          {{#foreach featured_posts}}
+            <article class="{{post_class}}">
+              <div class="dnk-meta">
+                <span class="dnk-kicker dnk-kicker-coral">01 // Uitgelicht{{#if primary_tag}} · {{primary_tag.name}}{{/if}}</span>
+                <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+                {{> "stage-badge"}}
+              </div>
+
+              <h1 class="dnk-lead-title">
+                <a href="{{url}}">{{title}}</a>
+              </h1>
+
+              {{#if custom_excerpt}}
+                <p class="dnk-lead-deck">{{custom_excerpt}}</p>
+              {{else}}
+                <p class="dnk-lead-deck">{{excerpt words="36"}}</p>
+              {{/if}}
+
+              {{#if feature_image}}
+                <figure class="dnk-lead-figure">
+                  <a href="{{url}}" class="dnk-threshold-photo" style="display:block;">
+                    <img
+                      srcset="{{img_url feature_image size="s"}} 480w, {{img_url feature_image size="m"}} 780w, {{img_url feature_image size="l"}} 1200w"
+                      sizes="(max-width: 1020px) 100vw, 720px"
+                      src="{{img_url feature_image size="m"}}"
+                      alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                      loading="eager"
+                    />
+                  </a>
+                  <figcaption class="dnk-figcaption">
+                    <span>{{#if feature_image_caption}}{{{feature_image_caption}}}{{else}}REDACTIE DE NIEUWE KAMER{{/if}}</span>
+                    <a href="{{url}}">OPEN STUK →</a>
+                  </figcaption>
+                </figure>
+              {{/if}}
+
+              <div class="dnk-meta">
+                {{#primary_author}}<span style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+                <span class="dnk-sep">{{date published_at format="DD MMM YYYY"}}</span>
+              </div>
+
+              <div class="dnk-lead-actions">
+                <a class="dnk-btn-coral" href="{{url}}">Lees het stuk →</a>
+                <a class="dnk-btn-outline" href="{{url}}#andere-stemmen">Deel jouw perspectief</a>
+              </div>
+            </article>
+          {{/foreach}}
+        {{else}}
+          {{#get "posts" filter="tag:-brief+tag:-hash-elders" include="tags,authors" limit="1" as |latest_lead|}}
+            {{#foreach latest_lead}}
+              <article class="{{post_class}}">
+                <div class="dnk-meta">
+                  <span class="dnk-kicker dnk-kicker-coral">01 // Nieuwste{{#if primary_tag}} · {{primary_tag.name}}{{/if}}</span>
+                  <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+                  {{> "stage-badge"}}
+                </div>
+                <h1 class="dnk-lead-title"><a href="{{url}}">{{title}}</a></h1>
+                <p class="dnk-lead-deck">{{excerpt words="36"}}</p>
+                {{#if feature_image}}
+                  <figure class="dnk-lead-figure">
+                    <a href="{{url}}" class="dnk-threshold-photo" style="display:block;">
+                      <img src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
+                    </a>
+                  </figure>
+                {{/if}}
+                <div class="dnk-meta">
+                  {{#primary_author}}<span style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+                  <span class="dnk-sep">{{date published_at format="DD MMM YYYY"}}</span>
+                </div>
+                <div class="dnk-lead-actions">
+                  <a class="dnk-btn-coral" href="{{url}}">Lees het stuk →</a>
+                </div>
+              </article>
+            {{/foreach}}
+          {{/get}}
+        {{/if}}
+      {{/get}}
+    </div>
+
+    <!-- Rechterkolom: Kamervraag (Sky Blue open drempelkader) + Field notes -->
+    <aside class="dnk-rail-col">
+      {{#if @custom.kamervraag_tekst}}
+        <div class="dnk-kamervraag">
+          <div class="dnk-kicker">{{#if @custom.kamervraag_kicker}}{{@custom.kamervraag_kicker}}{{else}}ÉÉN VRAAG PER KEER{{/if}}</div>
+          <p class="dnk-kamervraag-q">“{{@custom.kamervraag_tekst}}”</p>
+          <a class="dnk-inline-link" href="{{#if @custom.kamervraag_url}}{{@custom.kamervraag_url}}{{else}}{{@site.url}}/frictielab/{{/if}}">Deel jouw perspectief →</a>
+        </div>
+      {{/if}}
+
+      <div>
+        <div class="dnk-rail-head">
+          <div>
+            <div class="dnk-kicker dnk-kicker-muted" style="margin-bottom:4px;">02 // Kort &amp; onderweg</div>
+            <h2>Field notes</h2>
+          </div>
+          <a class="dnk-inline-link" href="{{@site.url}}/field-notes/">Alles →</a>
+        </div>
+
+        {{#get "posts" filter="tag:field-notes" include="tags" limit="3" as |notes|}}
+          {{#if notes}}
+            {{#foreach notes}}
+              <article class="dnk-rail-note {{post_class}}">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <span class="dnk-kicker dnk-kicker-muted">{{date published_at format="DD MMM"}} · {{> "media-label"}} {{reading_time minute="1 min" minutes="% min"}}</span>
+                  {{> "stage-badge"}}
+                </div>
+                <h3><a href="{{url}}">{{title}}</a></h3>
+                <p>{{excerpt words="22"}}</p>
+                <a class="dnk-inline-link" href="{{url}}">Lees notitie →</a>
+              </article>
+            {{/foreach}}
+          {{else}}
+            <p style="font-size:0.98rem; color:var(--dnk-ink-muted); margin-top:16px;">
+              Plaats een eerste korte observatie met tag <code>field-notes</code> om deze rubriek te vullen.
+            </p>
+          {{/if}}
+        {{/get}}
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SPECIAAL DOSSIER — dubbel beveiligd: schakelaar + alleen gepubliceerde pagina -->
+{{#if @custom.toon_congo_dossier}}
+  {{#get "pages" filter="slug:congo-als-spiegel" limit="1" as |dossier_page|}}
+    {{#foreach dossier_page}}
+      <section class="dnk-dossier-banner">
+        <div class="dnk-container dnk-dossier-banner-grid">
+          <div class="dnk-dossier-banner-intro">
+            <div class="dnk-kicker dnk-kicker-coral">Speciaal dossier // Persoonlijk manifest</div>
+            <h2>{{title}}</h2>
+            {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+            <a class="dnk-btn-coral" href="{{url}}">Open het dossier →</a>
+          </div>
+          <div class="dnk-dossier-banner-list">
+            {{#get "posts" filter="tag:congo-als-spiegel" include="tags" limit="5" as |congo_posts|}}
+              {{#if congo_posts}}
+                <ol class="dnk-dossier-rows">
+                  {{#foreach congo_posts}}
+                    <li class="dnk-dossier-row">
+                      {{#has tag="#elders"}}
+                        <div class="dnk-dossier-row-meta"><span class="dnk-dossier-badge">{{> "outlet-label"}} · {{date published_at format="YYYY"}}</span></div>
+                        <h3 class="dnk-dossier-row-title"><a href="{{url}}">{{title}}</a></h3>
+                        <div class="dnk-dossier-row-links">
+                          <a href="{{url}}">Lees inleiding →</a>
+                          {{#if canonical_url}}<a href="{{canonical_url}}" target="_blank" rel="noopener">Origineel ↗</a>{{/if}}
+                        </div>
+                      {{else}}
+                        <div class="dnk-dossier-row-meta">{{date published_at format="DD MMM YYYY"}}{{#primary_tag}} // {{name}}{{/primary_tag}}</div>
+                        <h3 class="dnk-dossier-row-title"><a href="{{url}}">{{title}}</a></h3>
+                        <div class="dnk-dossier-row-links"><a href="{{url}}">Lees stuk →</a></div>
+                      {{/has}}
+                    </li>
+                  {{/foreach}}
+                </ol>
+              {{/if}}
+            {{/get}}
+            <a class="dnk-dossier-row-all" href="{{@site.url}}/congo-als-spiegel/">Bekijk het volledige dossier →</a>
+          </div>
+        </div>
+      </section>
+    {{/foreach}}
+  {{/get}}
+{{/if}}
+
+<!-- 02 // FRICTIELAB — SKY BLUE (#B6E1E0) OEFENKATERN (20% van de 70-20-10 Frictieregel) -->
+<section class="dnk-band-lab">
+  <div class="dnk-container">
+    <div class="dnk-sec-head">
+      <div>
+        <div class="dnk-kicker">03 // Oefenruimte voor betekenisvolle frictie</div>
+        <h2 class="dnk-sec-h2">Frictielab</h2>
+        <p class="dnk-sec-lead">Twee waardevolle perspectieven scherp naast elkaar, zonder makkelijke winnaar — met ruimte voor tegengeluid en voortschrijdend inzicht.</p>
+      </div>
+      <a class="dnk-inline-link" href="{{@site.url}}/frictielab/">Alle stukken in Frictielab →</a>
+    </div>
+
+    {{#get "posts" filter="tag:frictielab" include="tags,authors" limit="2" as |lab_posts|}}
+      {{#if lab_posts}}
+        <div class="dnk-lab-grid">
+          {{#foreach lab_posts}}
+            {{> "post-card-lab"}}
+          {{/foreach}}
+        </div>
+      {{else}}
+        <div class="dnk-lab-card">
+          <p style="margin:0;">Voeg een eerste spanningsveld toe met tag <code>frictielab</code>. Schrijf desgewenst <code>Pool A &lt;-&gt; Pool B</code> op de eerste regel van het Excerpt voor de tweekoloms-spanningskaart.</p>
+        </div>
+      {{/if}}
+    {{/get}}
+  </div>
+</section>
+
+<!-- 03 // ESSAYS & GASTSTEMMEN + DE GASTHEER (Snow White) -->
+<section class="dnk-band-essays">
+  <div class="dnk-container">
+    <div class="dnk-sec-head">
+      <div>
+        <div class="dnk-kicker dnk-kicker-coral">01 // Verdieping &amp; meerstemmigheid</div>
+        <h2 class="dnk-sec-h2">Essays &amp; gaststemmen</h2>
+        <p class="dnk-sec-lead">Langere verhalen die tijd en aandacht verdienen — vanuit de redactie en van gasten die de kamer openbreken.</p>
+      </div>
+      <a class="dnk-inline-link" href="{{@site.url}}/essays/">Alle essays →</a>
+    </div>
+
+    <div class="dnk-essays-grid">
+      <div class="dnk-essays-col">
+        {{#get "posts" filter="tag:essays" include="tags,authors" limit="4" as |essay_posts|}}
+          {{#if essay_posts}}
+            {{#foreach essay_posts}}
+              <article class="dnk-essay-row {{post_class}}">
+                <div class="dnk-meta">
+                  <span>{{date published_at format="DD MMM YYYY"}}</span>
+                  <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+                  {{> "stage-badge"}}
+                </div>
+                <h3><a href="{{url}}">{{title}}</a></h3>
+                <p>{{excerpt words="32"}}</p>
+                <div class="dnk-meta">
+                  {{#primary_author}}<span style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+                </div>
+              </article>
+            {{/foreach}}
+          {{else}}
+            <p style="color:var(--dnk-ink-muted);">Plaats essays met tag <code>essays</code> om deze lijst te vullen.</p>
+          {{/if}}
+        {{/get}}
+      </div>
+
+      <!-- Gastheer-kolom met echt portret -->
+      <aside class="dnk-host-col">
+        <div class="dnk-kicker">De gastheer // Redactie</div>
+        <div class="dnk-host-portrait">
+          {{#if @custom.gastheer_foto}}
+            <img src="{{img_url @custom.gastheer_foto size="s"}}" alt="Portret van {{@custom.gastheer_naam}}" loading="lazy" />
+          {{else}}
+            <img src="{{asset "images/kiza-magendane.webp"}}" alt="Portret van {{#if @custom.gastheer_naam}}{{@custom.gastheer_naam}}{{else}}Kiza Magendane{{/if}}" loading="lazy" />
+          {{/if}}
+        </div>
+        <h3 class="dnk-host-name">{{#if @custom.gastheer_naam}}{{@custom.gastheer_naam}}{{else}}Kiza Magendane{{/if}}</h3>
+        <p class="dnk-host-bio">{{@custom.gastheer_bio}}</p>
+        {{#if @custom.gastheer_foto_credit}}
+          <div class="dnk-kicker dnk-kicker-muted" style="margin-bottom: 16px;">{{@custom.gastheer_foto_credit}}</div>
+        {{/if}}
+        <a class="dnk-inline-link" href="{{@site.url}}/over/">Over De Nieuwe Kamer →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 04 // PODCAST & BEELD — GRAFIT BLACK (#111111) CONTRASTKATERN -->
+<section class="dnk-band-dark">
+  <div class="dnk-container">
+    <div class="dnk-sec-head on-dark">
+      <div>
+        <div class="dnk-kicker dnk-kicker-seafoam">04 // Luisteren &amp; kijken</div>
+        <h2 class="dnk-sec-h2" style="color: #FFFFFF;">Podcast &amp; Beeld</h2>
+        <p class="dnk-sec-lead" style="color: rgba(255,255,255,0.82);">Tafelgesprekken, ingesproken wandelingen en rustige video-essays om op je eigen tempo te volgen.</p>
+      </div>
+      <a class="dnk-inline-link on-dark" href="{{@site.url}}/podcast-beeld/">Alle audio &amp; video →</a>
+    </div>
+
+    {{#get "posts" filter="tag:podcast-beeld" include="tags,authors" limit="3" as |media_posts|}}
+      {{#if media_posts}}
+        <div class="dnk-media-grid">
+          {{#foreach media_posts}}
+            <article class="dnk-media-cell {{post_class}}">
+              <div>
+                <a class="dnk-media-thumb" href="{{url}}">
+                  {{#if feature_image}}
+                    <img src="{{img_url feature_image size="s"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+                  {{else}}
+                    <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect width="480" height="300" fill="#111111"/>
+                      <path d="M36,36 L260,36 L260,126 L444,126 L444,264 L36,264 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+                      <rect x="36" y="36" width="128" height="90" fill="#B6E1E0"/>
+                      <circle cx="192" cy="182" r="52" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                      <circle cx="288" cy="182" r="52" fill="none" stroke="#6BD5E1" stroke-width="1.2"/>
+                      <line x1="240" y1="108" x2="240" y2="248" stroke="#FF5A39" stroke-width="2.5"/>
+                    </svg>
+                  {{/if}}
+                  <span class="dnk-media-badge">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+                </a>
+
+                <div class="dnk-kicker dnk-kicker-seafoam">{{> "media-label"}} // {{date published_at format="DD MMM YYYY"}}</div>
+                <h3><a href="{{url}}">{{title}}</a></h3>
+                <p>{{excerpt words="24"}}</p>
+              </div>
+
+              <div>
+                <a class="dnk-btn-outline dnk-btn-outline-dark" href="{{url}}">Open aflevering →</a>
+              </div>
+            </article>
+          {{/foreach}}
+        </div>
+      {{else}}
+        <p style="color:rgba(255,255,255,0.75);">Plaats podcasts, audiofragmenten of video's met tag <code>podcast-beeld</code> om dit katern te vullen.</p>
+      {{/if}}
+    {{/get}}
+  </div>
+</section>
+
+<!-- 05 // DE BRIEF — UITNODIGING IN OPEN DREMPELKADER -->
+<section class="dnk-band-brief">
+  <div class="dnk-container">
+    <div class="dnk-brief-box">
+      <div>
+        <div class="dnk-kicker dnk-kicker-coral">05 // Periodieke nieuwsbrief</div>
+        <h2>Ontvang eens per twee weken <span class="dnk-coral-underline">Frictienotities / De Brief</span> uit De Nieuwe Kamer</h2>
+        <p>Geen losse melding bij elke field note, maar één rustige brief op zondagochtend: een persoonlijke openingsnoot, de nieuwste stukken uit de kamer en één schurende vraag om mee te nemen.</p>
+      </div>
+      <div>
+        {{> "subscribe-form"}}
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin-top:14px; font-family:var(--dnk-font-mono); font-size:12px; color:var(--dnk-ink-muted);">
+          <span>GEEN RUIS · ALTIJD OPZEGBAAR</span>
+          <a class="dnk-inline-link" href="{{@site.url}}/brief/">Lees eerdere brieven →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

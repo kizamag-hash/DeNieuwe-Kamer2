@@ -1,0 +1,33 @@
+<section class="dnk-voices-box" id="andere-stemmen" aria-label="Open vraag en andere stemmen">
+  <div class="dnk-reflection-panel">
+    <div class="dnk-kicker">Open vraag // Oefenen met meerstemmigheid</div>
+    <p class="dnk-reflection-q" id="dnkReflectionQuestion">“{{#if @custom.standaard_reflectievraag}}{{@custom.standaard_reflectievraag}}{{else}}Waar schuurt dit stuk voor jou, of welk perspectief ontbreekt er nog in deze kamer?{{/if}}”</p>
+    <p class="dnk-reflection-rules">
+      Op {{@site.title}} staan geen likes en geen snelle reactiedraadjes. Deel hier rustig jouw perspectief of tegengeluid. De redactie leest elke reactie persoonlijk en plaatst — altijd na overleg — geselecteerde bijdragen als <strong>Andere stemmen</strong> bij dit stuk.
+    </p>
+
+    <form
+      class="dnk-voice-form"
+      id="dnkVoiceForm"
+      data-endpoint="{{@custom.stemmen_formulier_url}}"
+      data-email="{{#if @custom.stemmen_email}}{{@custom.stemmen_email}}{{else}}redactie@denieuwekamer.nl{{/if}}"
+      data-post-title="{{title}}"
+    >
+      <input type="hidden" name="artikel" value="{{title}}" />
+      <input type="hidden" name="artikel_url" value="{{url absolute="true"}}" />
+      <div class="dnk-voice-row">
+        <input class="dnk-input" name="naam" type="text" required placeholder="Jouw naam" aria-label="Jouw naam" />
+        <input class="dnk-input" name="rol" type="text" placeholder="Rol of context (optioneel)" aria-label="Rol of context" />
+      </div>
+      <textarea class="dnk-input" name="perspectief" required placeholder="Waar schuurt dit voor jou, of wat zie je vanuit jouw plek anders?"></textarea>
+      <div class="dnk-voice-foot">
+        <label class="dnk-check-lbl">
+          <input type="checkbox" name="tegenstem" value="ja" />
+          <span>Markeer als tegenstem / ander perspectief</span>
+        </label>
+        <button type="submit" class="dnk-btn-coral">Deel jouw perspectief →</button>
+      </div>
+      <div class="dnk-form-status" id="dnkVoiceStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>

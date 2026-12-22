@@ -1,0 +1,34 @@
+{{!< default}}
+
+<section class="dnk-cat-hero">
+  <div class="dnk-container">
+    <div class="dnk-kicker dnk-kicker-coral">00 // Alle publicaties</div>
+    <h1>Archief van {{@site.title}}</h1>
+    <p>Alle essays, field notes, stukken uit het Frictielab, podcasts en video's op een rij.</p>
+  </div>
+</section>
+
+<div class="dnk-container dnk-archive">
+  {{#foreach posts}}
+    <article class="dnk-archive-row {{post_class}}">
+      <div>
+        <div class="dnk-kicker dnk-kicker-muted" style="margin-bottom:8px;">{{date published_at format="DD MMM YYYY"}}</div>
+        {{> "stage-badge"}}
+      </div>
+      <div>
+        <h2><a href="{{url}}">{{title}}</a></h2>
+        <p>{{excerpt words="32"}}</p>
+        <div class="dnk-meta">
+          {{#primary_tag}}<span class="dnk-kicker dnk-kicker-coral">{{name}}</span>{{/primary_tag}}
+          {{#primary_author}}<span class="dnk-sep" style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+          <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+        </div>
+      </div>
+      <div>
+        <a class="dnk-inline-link" href="{{url}}">Openen →</a>
+      </div>
+    </article>
+  {{/foreach}}
+
+  {{> "pagination"}}
+</div>

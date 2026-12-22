@@ -1,0 +1,47 @@
+# ==============================================================================
+# De Nieuwe Kamer — Ghost Dynamic Routing (routes.yaml)
+# Upload dit bestand in Ghost Admin via: Settings -> Labs -> Routes -> Upload
+# (Upload en activeer eerst het thema de-nieuwe-kamer.zip en maak de 5 tags aan:
+#  essays, field-notes, frictielab, podcast-beeld, brief)
+# ==============================================================================
+
+routes:
+  /: home
+
+collections:
+  /essays/:
+    permalink: /essays/{slug}/
+    filter: primary_tag:essays
+    template: tag
+    data: tag.essays
+
+  /field-notes/:
+    permalink: /field-notes/{slug}/
+    filter: primary_tag:field-notes
+    template: tag
+    data: tag.field-notes
+
+  /frictielab/:
+    permalink: /frictielab/{slug}/
+    filter: primary_tag:frictielab
+    template: tag
+    data: tag.frictielab
+
+  /podcast-beeld/:
+    permalink: /podcast-beeld/{slug}/
+    filter: primary_tag:podcast-beeld
+    template: tag
+    data: tag.podcast-beeld
+
+  /brieven/:
+    permalink: /brieven/{slug}/
+    filter: primary_tag:brief
+    template: index
+
+  /archief/:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /auteur/{slug}/

@@ -1,0 +1,83 @@
+{{!< default}}
+
+{{#tag}}
+<section class="dnk-cat-hero{{#match slug "frictielab"}} is-sky{{/match}}{{#match slug "podcast-beeld"}} is-dark{{/match}}">
+  <div class="dnk-container">
+    <div class="dnk-kicker{{#match slug "podcast-beeld"}} dnk-kicker-seafoam{{else}}{{#match slug "frictielab"}}{{else}} dnk-kicker-coral{{/match}}{{/match}}">
+      Rubriek // {{name}}
+    </div>
+    <h1>{{name}}</h1>
+    {{#if description}}
+      <p{{#match slug "podcast-beeld"}} style="color: rgba(255,255,255,0.85);"{{/match}}>{{description}}</p>
+    {{/if}}
+  </div>
+</section>
+{{/tag}}
+
+<div class="dnk-container">
+  <!-- Live filters op Vorm en Rijpheidsfase -->
+  <div class="dnk-filter-bar" id="dnkFilterBar">
+    <div class="dnk-filter-group" role="group" aria-label="Filter op vorm">
+      <span class="dnk-filter-lbl">Vorm //</span>
+      <button type="button" class="dnk-filter-btn is-active" data-filter-media="alle">Alles</button>
+      <button type="button" class="dnk-filter-btn" data-filter-media="lezen">Lezen</button>
+      <button type="button" class="dnk-filter-btn" data-filter-media="audio">Audio / Podcast</button>
+      <button type="button" class="dnk-filter-btn" data-filter-media="video">Video</button>
+    </div>
+
+    <div class="dnk-filter-group" role="group" aria-label="Filter op rijpheidsfase">
+      <span class="dnk-filter-lbl">Fase //</span>
+      <button type="button" class="dnk-filter-btn is-active" data-filter-stage="alle">Alle</button>
+      <button type="button" class="dnk-filter-btn" data-filter-stage="schets">Eerste schets</button>
+      <button type="button" class="dnk-filter-btn" data-filter-stage="onderzoek">In onderzoek</button>
+      <button type="button" class="dnk-filter-btn" data-filter-stage="uitgewerkt">Uitgewerkt</button>
+      <button type="button" class="dnk-filter-btn" data-filter-stage="herzien">Herzien</button>
+    </div>
+  </div>
+
+  <div class="dnk-archive">
+    <div id="dnkFilterEmpty" class="dnk-threshold-frame" hidden style="margin-bottom:24px;">
+      <p style="margin:0 0 14px;">Geen stukken gevonden met deze combinatie van filters op deze pagina.</p>
+      <button type="button" class="dnk-inline-link" id="dnkFilterReset">Alle filters wissen</button>
+    </div>
+
+    {{#tag}}
+      {{#match slug "frictielab"}}
+        <div class="dnk-lab-grid" style="margin-top: 12px;">
+          {{#foreach ../posts}}
+            {{> "post-card-lab"}}
+          {{/foreach}}
+        </div>
+      {{else}}
+        <div>
+          {{#foreach ../posts}}
+            <article
+              class="dnk-archive-row {{post_class}}"
+              data-filter-item
+              data-media="{{> "media-label"}}"
+              data-stage="{{#has tag="#schets"}}schets{{else}}{{#has tag="#onderzoek"}}onderzoek{{else}}{{#has tag="#herzien"}}herzien{{else}}{{#has tag="#uitgewerkt"}}uitgewerkt{{/has}}{{/has}}{{/has}}{{/has}}"
+            >
+              <div>
+                <div class="dnk-kicker dnk-kicker-muted" style="margin-bottom:8px;">{{date published_at format="DD MMM YYYY"}}</div>
+                {{> "stage-badge"}}
+              </div>
+              <div>
+                <h2><a href="{{url}}">{{title}}</a></h2>
+                <p>{{excerpt words="32"}}</p>
+                <div class="dnk-meta">
+                  {{#primary_author}}<span style="color:var(--dnk-black); font-weight:600;">Door {{name}}</span>{{/primary_author}}
+                  <span class="dnk-sep">{{> "media-label"}} · {{reading_time minute="1 min" minutes="% min"}}</span>
+                </div>
+              </div>
+              <div>
+                <a class="dnk-inline-link" href="{{url}}">Openen →</a>
+              </div>
+            </article>
+          {{/foreach}}
+        </div>
+      {{/match}}
+    {{/tag}}
+
+    {{> "pagination"}}
+  </div>
+</div>

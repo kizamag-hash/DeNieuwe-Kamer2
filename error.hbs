@@ -1,0 +1,21 @@
+{{!< default}}
+
+<section class="dnk-article">
+  <div class="dnk-container">
+    <div class="dnk-read-container">
+      <div class="dnk-threshold-frame" style="background: var(--dnk-sky);">
+        <div class="dnk-kicker">Foutmelding // {{statusCode}}</div>
+        <h1 style="font-family:var(--dnk-font-head); font-size:clamp(2rem, 4vw, 2.8rem); margin:12px 0 14px; line-height:1.15;">
+          Deze kamer is nog leeg
+        </h1>
+        <p style="margin:0 0 24px; font-size:1.15rem; line-height:1.58;">
+          De pagina die je zocht bestaat niet (meer) of is verplaatst. Keer gerust terug naar de voorpagina of verken een van de vier rubrieken.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a class="dnk-btn-coral" href="{{@site.url}}">Naar de voorpagina →</a>
+          <a class="dnk-btn-outline" href="{{@site.url}}/frictielab/">Naar het Frictielab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

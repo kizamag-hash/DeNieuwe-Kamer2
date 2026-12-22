@@ -1,0 +1,21 @@
+{{#if pagination}}
+  {{#if prev}}
+    <nav class="dnk-pagination" aria-label="Paginering">
+      <a class="dnk-inline-link" href="{{page_url prev}}">← Nieuwere stukken</a>
+      <span>Pagina {{page}} van {{pages}}</span>
+      {{#if next}}
+        <a class="dnk-inline-link" href="{{page_url next}}">Oudere stukken →</a>
+      {{else}}
+        <span></span>
+      {{/if}}
+    </nav>
+  {{else}}
+    {{#if next}}
+      <nav class="dnk-pagination" aria-label="Paginering">
+        <span></span>
+        <span>Pagina {{page}} van {{pages}}</span>
+        <a class="dnk-inline-link" href="{{page_url next}}">Oudere stukken →</a>
+      </nav>
+    {{/if}}
+  {{/if}}
+{{/if}}
